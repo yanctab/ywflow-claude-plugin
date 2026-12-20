@@ -61,6 +61,9 @@ test:
 	@echo "Running hooks refuse-commit tests..."
 	@bash tests/test-hooks-refuse-commit.sh
 	@echo ""
+	@echo "Running hooks refuse-merge tests..."
+	@bash tests/test-hooks-refuse-merge.sh
+	@echo ""
 	@echo "Running lint frontmatter tests..."
 	@bash tests/test-lint-frontmatter.sh
 	@echo ""
