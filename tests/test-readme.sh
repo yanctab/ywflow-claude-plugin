@@ -56,6 +56,10 @@ check_criterion 'README.md commands table includes /ywflow:review-pr row' \
 check_criterion 'old yanct-claude-plugin@yanct-claude-plugin not present' \
     "! grep -q '/plugin install yanct-claude-plugin@yanct-claude-plugin' '$README'"
 
+# Criterion 7: /execute commands-reference entry mentions PRD-dispatch mode (AC 11)
+check_criterion 'README.md /execute entry mentions PRD-dispatch mode' \
+    "grep -i 'dispatch\|loop-orchestrator\|PRD.*loop\|loop.*PRD' '$README'"
+
 echo ""
 if [ $ERRORS -eq 0 ]; then
     echo "All README tests passed."

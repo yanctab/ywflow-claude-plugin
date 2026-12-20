@@ -253,6 +253,20 @@ Claude invokes the issue-runner subagent which:
 Review the PR and squash-merge it. Run `/execute` again on the next
 issue when you are ready.
 
+You can also pass a `PRD:`-titled issue directly to `/execute` to run the
+full dispatch loop over all its filed slices. Claude fetches the issue
+title, recognises the `PRD:` prefix, and hands off to the
+`loop-orchestrator` agent which topologically sorts the slices and
+dispatches `issue-runner` to each in dependency order. After each slice,
+the orchestrator pauses for the PR to be squash-merged before proceeding
+to the next one. Pass `--no-wait` to skip the merge pause and proceed
+immediately:
+
+```
+/execute <PRD-issue-URL>           # dispatch loop with merge pause
+/execute <PRD-issue-URL> --no-wait # dispatch loop, no merge pause
+```
+
 ---
 
 ## Commands reference
@@ -262,7 +276,7 @@ issue when you are ready.
 | `/init-project` | Scaffold a new project — creates Makefile, CI, packaging stubs, initial commit |
 | `/new-prd [file.md]` | Synthesise a PRD from conversation + codebase context, confirm modules with you, file as a GitHub issue; or validate and file a pre-written PRD from a markdown file |
 | `/prd-to-issues <issue>` | Break a PRD issue into vertical tracer-bullet implementation slices, iterate on granularity, file each as a dependent GitHub issue |
-| `/execute <issue>` | Implement a single non-PRD GitHub issue using test-driven development — one squash-merged PR per issue |
+| `/execute <issue>` | Implement a single non-PRD GitHub issue using test-driven development — one squash-merged PR per issue; or pass a `PRD:`-titled issue to run the dispatch loop over all its filed slices (add `--no-wait` to skip inter-slice merge pauses) |
 | `/commit` | Stage changes and create a conventional commit with approval |
 | `/pr-creator` | Push the current branch and open a GitHub pull request |
 | `/update-project` | Audit an existing project against the current plugin workflow and apply missing pieces |
