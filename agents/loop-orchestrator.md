@@ -61,6 +61,36 @@ For each slice in topological order:
 2. Capture the PR URL from the `issue-runner` report.
 3. If `issue-runner` rejects the slice (e.g. already implemented), record it as skipped and continue.
 
+**Step 4a — Review-retry sub-loop (per slice)**
+
+After `issue-runner` returns a PR URL, run a review loop with a hard
+cap of **2 iterations**. Iteration 3 is never attempted.
+
+```
+iteration = 1
+while iteration <= 2:
+    invoke pr-reviewer agent (via Agent) with the PR URL
+    if verdict == "approved":
+        break → continue to Step 5 (pause-for-merge / next slice)
+    if verdict == "halt":
+        → halt the whole loop: record this slice as halted with the
+          halt reason; do NOT advance to the next slice or Step 5;
+          skip to Step 6 (final summary) immediately.
+    if verdict == "needs-fix" and iteration == 2:
+        → cap hit: record this slice as halted (review cap reached
+          after 2 iterations); do NOT advance to the next slice or
+          Step 5; skip to Step 6 (final summary) immediately.
+    if verdict == "needs-fix" and iteration == 1:
+        dispatch a bounded issue-runner fix step via Agent with the
+        review findings passed in as its prompt, instructing it to
+        fix the identified issues and update the existing PR. Wait
+        for the fix step to return before continuing.
+    iteration += 1
+```
+
+The sub-loop stays inside the existing tool allowlist: dispatch
+happens through `Agent`; no new Bash entries are needed.
+
 ## Step 5 — Pause for merge
 
 After `issue-runner` returns a PR URL, unless `--no-wait` was supplied:

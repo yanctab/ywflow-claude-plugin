@@ -109,6 +109,9 @@ test:
 	@echo "Running review-pr skill tests..."
 	@bash tests/test-review-pr-skill.sh
 	@echo ""
+	@echo "Running review-retry tests..."
+	@bash tests/test-review-retry.sh
+	@echo ""
 	@echo "Running loop-orchestrator frontmatter tests..."
 	@bash tests/test-loop-orchestrator-frontmatter.sh
 	@echo ""
