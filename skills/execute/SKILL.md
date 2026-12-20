@@ -54,9 +54,36 @@ gh issue view <num-or-url> --json title --jq .title
 3. If the agent rejects the issue as a PRD, relay its message to the
    developer (suggesting `/prd-to-issues` on the PRD) and stop.
 
-4. Otherwise print the agent's report: branch name, commits made,
+4. Otherwise capture the agent's report: branch name, commits made,
    final test and lint status, and the PR URL.
 
-5. Remind the developer to review and **squash-merge** the PR (per the
-   repo's merge convention). Do not wait for or act on the merge — a
-   separate `/execute` invocation handles the next issue.
+**Step 4a — Review-retry sub-loop (single-slice)**
+
+After `issue-runner` returns a PR URL, run a review loop with a hard
+cap of **2 iterations**. Iteration 3 is never attempted.
+
+```
+iteration = 1
+while iteration <= 2:
+    invoke pr-reviewer agent with the PR URL
+    if verdict == "approved":
+        break → continue to step 5 (print report + squash reminder)
+    if verdict == "halt":
+        → halt: report the slice issue number and the halt reason;
+          do NOT print the PR URL or squash reminder; stop.
+    if verdict == "needs-fix" and iteration == 2:
+        → cap hit: report the slice issue number and the halting
+          condition (review cap reached after 2 iterations);
+          do NOT print the PR URL or squash reminder; stop.
+    if verdict == "needs-fix" and iteration == 1:
+        dispatch a bounded issue-runner fix step via Agent with
+        the review findings passed in as its prompt, instructing
+        it to fix the identified issues and update the existing PR.
+        Wait for the fix step to return before continuing.
+    iteration += 1
+```
+
+5. Print the agent's report (branch name, commits, test/lint status,
+   PR URL) and remind the developer to review and **squash-merge** the
+   PR (per the repo's merge convention). Do not wait for or act on the
+   merge — a separate `/execute` invocation handles the next issue.
