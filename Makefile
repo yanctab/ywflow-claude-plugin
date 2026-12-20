@@ -86,7 +86,7 @@ install:
 setup:
 	@command -v jq    >/dev/null 2>&1 || sudo apt-get install -y jq
 	@command -v rsync >/dev/null 2>&1 || sudo apt-get install -y rsync
-	@command -v claude >/dev/null 2>&1 || npm install -g @anthropic-ai/claude-code
+	@command -v claude >/dev/null 2>&1 || curl -fsSL https://code.claude.com/install.sh | sh
 	@command -v gh    >/dev/null 2>&1 || sudo apt-get install -y gh
 	@echo ""
 	@echo "Install the skill-creator plugin in Claude Code (required for development):"
