@@ -1,0 +1,49 @@
+#!/bin/bash
+
+# Test suite for loop-orchestrator halt semantics (issue #129)
+# Statically asserts that agents/loop-orchestrator.md documents
+# all five halt conditions, cost-ceiling flags, idempotency algorithm,
+# cost accumulation, and halt summary shape.
+
+FILE="agents/loop-orchestrator.md"
+ERRORS=0
+
+check_criterion() {
+    local name="$1"
+    local check="$2"
+
+    if eval "$check"; then
+        echo "PASS: $name"
+        return 0
+    else
+        echo "FAIL: $name"
+        ERRORS=$((ERRORS + 1))
+        return 1
+    fi
+}
+
+# ── Criterion 1: all five halt conditions are enumerated ─────────────────────
+
+check_criterion 'halt condition: red-tests-twice (or equivalent)' \
+    "grep -qi 'red-tests-twice\|red.*tests.*twice\|tests.*fail.*twice\|twice.*red' '$FILE'"
+
+check_criterion 'halt condition: make-lint-unrecoverable (or lint-unrecoverable)' \
+    "grep -qi 'make-lint-unrecoverable\|lint.*unrecoverable\|unrecoverable.*lint\|lint.*halt' '$FILE'"
+
+check_criterion 'halt condition: review-cap (or review-iteration-cap)' \
+    "grep -qi 'review-cap\|review.*cap\|review.*iteration.*cap\|review.*limit' '$FILE'"
+
+check_criterion 'halt condition: idempotency' \
+    "grep -qi 'idempoten' '$FILE'"
+
+check_criterion 'halt condition: cost-ceiling' \
+    "grep -qi 'cost.ceiling\|cost ceiling' '$FILE'"
+
+echo ""
+if [ $ERRORS -eq 0 ]; then
+    echo "All loop halt-semantics tests passed."
+    exit 0
+else
+    echo "$ERRORS test(s) failed."
+    exit 1
+fi

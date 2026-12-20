@@ -13,6 +13,16 @@ You only topo-sort, dispatch, and record. You never read code, write tests, run 
 - **`prd-slug`** — derived by the caller (`/ywflow:execute`) from the PRD title: lowercased, non-alphanumeric runs replaced with hyphens. Passed through to every `issue-runner` dispatch unchanged.
 - **`--no-wait`** (optional flag) — when present, skip polling for PR merge between slices.
 
+## Halt conditions
+
+The loop halts immediately (before dispatching the next slice) on any of the following five conditions. When a halt occurs, emit a halt summary (see **Halt summary** below); no rollback — slices already merged remain merged.
+
+1. **red-tests-twice** — `issue-runner` reports that the red-test-twice limit was reached inside a slice (tests fail on two consecutive fix attempts with no progress).
+2. **make-lint-unrecoverable** — `issue-runner` reports that `make lint` could not be fixed after repeated attempts (lint is unrecoverable).
+3. **review-cap-hit** — the per-slice review-iteration cap was reached: the review-retry sub-loop exhausted its maximum number of review-fix cycles without achieving a clean review.
+4. **idempotency** — two consecutive pr-reviewer invocations for the same slice return identical normalised important-finding summary sets (see **Idempotency comparison** below).
+5. **cost-ceiling** — the accumulated dollar cost for a single slice or for the whole loop exceeded the corresponding ceiling (see **Cost tracking and cost-ceiling flags** below). This halt fires only when the corresponding CLI flag is supplied.
+
 ## Step 1 — Fetch filed slice issues
 
 Run:
