@@ -12,8 +12,6 @@ jobs:
       - name: Install dependencies
         run: sudo apt-get install -y jq rsync
       - name: Install claude CLI
-        run: |
-          curl -fsSL https://code.claude.com/install.sh | bash
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        run: npm install -g @anthropic-ai/claude-code
       - run: make lint
       - run: make test
