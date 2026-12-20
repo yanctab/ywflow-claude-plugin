@@ -27,8 +27,7 @@ workflow:
         - --model
         - ${planning_model}
         - --worktree
-        - plan-session
-        - "/${plugin}:planning-session ${description}"
+      prompt: "/${plugin}:planning-session ${description}"
 
   plan:
     description: "Plan the work: analyse the task and produce a PRD"
@@ -43,8 +42,7 @@ workflow:
         - --model
         - ${planning_model}
         - --worktree
-        - prd
-        - "/${plugin}:new-prd ${task}"
+      prompt: "/${plugin}:new-prd ${task}"
 
   breakdown:
     description: "Break down the PRD into implementation slices"
@@ -60,8 +58,7 @@ workflow:
         - --model
         - ${breakdown_model}
         - --worktree
-        - breakdown-session
-        - "/${plugin}:prd-to-issues ${input}"
+      prompt: "/${plugin}:prd-to-issues ${input}"
 
   execute:
     description: "Execute a single implementation slice"
