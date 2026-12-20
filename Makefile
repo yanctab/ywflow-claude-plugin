@@ -102,6 +102,9 @@ test:
 	@echo ""
 	@echo "Running rebase-before-pr hook tests..."
 	@bash tests/test-rebase-before-pr-hook.sh
+	@echo ""
+	@echo "Running review-pr skill tests..."
+	@bash tests/test-review-pr-skill.sh
 
 ## clean - nothing to clean for a plugin
 clean:
