@@ -1,6 +1,7 @@
 ---
 name: new-prd
 description: Capture a feature as a PRD and file it as a GitHub issue. Synthesises from the current conversation and the codebase — does not interview.
+model: opus
 disable-model-invocation: true
 allowed-tools: Read, Glob, Grep, Write, Agent, Bash
 ---

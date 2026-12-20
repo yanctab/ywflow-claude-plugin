@@ -1,6 +1,7 @@
 ---
 name: prd-to-issues
 description: Break a PRD issue into implementation issues as vertical tracer-bullet slices. Requires a PRD GitHub issue number or URL as input.
+model: opus
 disable-model-invocation: true
 allowed-tools: Read, Glob, Grep, Write, Agent, Bash
 ---

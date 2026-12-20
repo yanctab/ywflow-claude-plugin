@@ -1,6 +1,7 @@
 ---
 name: execute
 description: Implement a single non-PRD GitHub issue using test-driven development. Requires a GitHub issue number or URL as input. Delegates the full red-green-refactor loop to the issue-runner agent and prints the resulting PR URL.
+model: sonnet
 disable-model-invocation: true
 allowed-tools: Read, Write, Bash(make *), Bash(git *), Bash(gh *), Agent
 ---
