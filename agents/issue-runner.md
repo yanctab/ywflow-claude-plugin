@@ -105,7 +105,6 @@ On acceptance, parse:
 
 ### Step 2 — Project context
 
-Read `.claude/CLAUDE.md` for conventions and the Makefile contract.
 All build / lint / test invocations go through `make` targets —
 never call the underlying toolchain directly.
 
@@ -120,8 +119,6 @@ git checkout -b <type>/<slug>
 - Type: infer from the issue title (`add` / `create` / `new` → feat;
   `fix` / `bug` → fix; `refactor` → refactor; default feat).
 - Slug: title lowercased, non-alphanumerics to hyphens, max 40 chars.
-
-Never run tdd cycles on main.
 
 ### Step 4 — Red-green loop, one criterion at a time
 
@@ -219,7 +216,6 @@ The PR body must include:
 - `Closes #<issue-number>` so the slice issue auto-closes on merge.
 - A short paragraph per acceptance criterion summarising the
   RED→GREEN commit that satisfied it.
-- A reminder to squash-merge (per repo convention in `CLAUDE.md`).
 
 ### Step 9 — Report
 
