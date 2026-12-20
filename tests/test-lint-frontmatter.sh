@@ -7,6 +7,11 @@
 # assert a non-zero exit code, assert the output names the fixture filename,
 # then remove the temp tree.
 
+if ! command -v claude >/dev/null 2>&1; then
+    echo "SKIP: claude CLI not installed — frontmatter tests require it (run locally or via make setup)"
+    exit 0
+fi
+
 ERRORS=0
 FIXTURE="tests/fixtures/broken-frontmatter.md"
 TMPDIR_PLUGIN="$(mktemp -d)"
