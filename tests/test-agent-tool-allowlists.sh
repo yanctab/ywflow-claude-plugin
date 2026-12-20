@@ -45,20 +45,20 @@ check_criterion 'agents/lint-checker.md declares tools: Bash(make lint)' \
 check_criterion 'agents/ci-monitor.md declares tools: Bash(gh *), Bash(sleep *)' \
     "get_frontmatter agents/ci-monitor.md | grep -q '^tools: Bash(gh \*), Bash(sleep \*)$'"
 
-# ── issue-slicer: two distinct gh subcommands justify wildcard ────────────────
+# ── issue-runner: only gh issue view needed; make and pr delegated ────────────
 
-check_criterion 'agents/issue-slicer.md declares tools: Read, Glob, Grep, Write, Agent, Bash(gh *)' \
-    "get_frontmatter agents/issue-slicer.md | grep -q '^tools: Read, Glob, Grep, Write, Agent, Bash(gh \*)$'"
+check_criterion 'agents/issue-runner.md declares tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(gh issue view *), Agent' \
+    "get_frontmatter agents/issue-runner.md | grep -q '^tools: Read, Write, Edit, Glob, Grep, Bash(git \*), Bash(gh issue view \*), Agent$'"
 
-# ── prd-researcher: audited defaults retained ─────────────────────────────────
+# ── prd-researcher: only gh issue create needed; exploration delegated ─────────
 
-check_criterion 'agents/prd-researcher.md declares tools: Read, Glob, Grep, Write, Agent, Bash(gh *)' \
-    "get_frontmatter agents/prd-researcher.md | grep -q '^tools: Read, Glob, Grep, Write, Agent, Bash(gh \*)$'"
+check_criterion 'agents/prd-researcher.md declares tools: Read, Glob, Grep, Write, Agent, Bash(gh issue create *)' \
+    "get_frontmatter agents/prd-researcher.md | grep -q '^tools: Read, Glob, Grep, Write, Agent, Bash(gh issue create \*)$'"
 
-# ── issue-runner: Bash(make *) removed; test/lint delegated to subagents ─────
+# ── issue-slicer: view PRD and create slice issues; no close/edit ──────────────
 
-check_criterion 'agents/issue-runner.md declares tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(gh *), Agent' \
-    "get_frontmatter agents/issue-runner.md | grep -q '^tools: Read, Write, Edit, Glob, Grep, Bash(git \*), Bash(gh \*), Agent$'"
+check_criterion 'agents/issue-slicer.md declares tools: Read, Glob, Grep, Write, Agent, Bash(gh issue view *), Bash(gh issue create *)' \
+    "get_frontmatter agents/issue-slicer.md | grep -q '^tools: Read, Glob, Grep, Write, Agent, Bash(gh issue view \*), Bash(gh issue create \*)$'"
 
 echo ""
 if [ $ERRORS -eq 0 ]; then

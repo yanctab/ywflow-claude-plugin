@@ -2,7 +2,7 @@
 name: issue-runner
 description: Implements a single non-PRD GitHub issue using test-driven red-green-refactor cycles. Invoked by /execute with an issue number or URL. Runs the full RED→GREEN loop per acceptance criterion, commits per cycle, and opens a squash-merge PR when every criterion is satisfied.
 model: sonnet
-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(gh *), Agent
+tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(gh issue view *), Agent
 ---
 
 You implement a single GitHub issue using test-driven development.
