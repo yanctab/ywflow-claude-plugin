@@ -3,7 +3,7 @@ name: pr-creator
 description: Pushes the current branch and opens a GitHub pull request. Always invoked with a title and body. Returns the PR URL.
 model: haiku
 effort: low
-tools: Bash(git *), Bash(gh *)
+tools: Bash(git push *), Bash(gh *)
 ---
 
 You are opening a pull request for the current branch.
