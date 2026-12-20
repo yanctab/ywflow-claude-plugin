@@ -96,6 +96,12 @@ test:
 	@echo ""
 	@echo "Running commit skill tests..."
 	@bash tests/test-commit-skill-no-claude-md-import.sh
+	@echo ""
+	@echo "Running pr-creator rebase-recipe tests..."
+	@bash tests/test-pr-creator-rebase-recipe.sh
+	@echo ""
+	@echo "Running rebase-before-pr hook tests..."
+	@bash tests/test-rebase-before-pr-hook.sh
 
 ## clean - nothing to clean for a plugin
 clean:
