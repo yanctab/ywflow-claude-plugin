@@ -45,10 +45,10 @@ check_criterion 'agents/lint-checker.md declares tools: Bash(make lint)' \
 check_criterion 'agents/ci-monitor.md declares tools: Bash(gh *), Bash(sleep *)' \
     "get_frontmatter agents/ci-monitor.md | grep -q '^tools: Bash(gh \*), Bash(sleep \*)$'"
 
-# ── issue-slicer: two distinct gh subcommands justify wildcard ────────────────
+# ── issue-slicer: Bash(gh *) replaced with two narrow grants ─────────────────
 
-check_criterion 'agents/issue-slicer.md declares tools: Read, Glob, Grep, Write, Agent, Bash(gh *)' \
-    "get_frontmatter agents/issue-slicer.md | grep -q '^tools: Read, Glob, Grep, Write, Agent, Bash(gh \*)$'"
+check_criterion 'agents/issue-slicer.md declares tools: Read, Glob, Grep, Write, Agent, Bash(gh issue view *), Bash(gh issue create *)' \
+    "get_frontmatter agents/issue-slicer.md | grep -q '^tools: Read, Glob, Grep, Write, Agent, Bash(gh issue view \*), Bash(gh issue create \*)$'"
 
 # ── prd-researcher: Bash(gh *) narrowed to Bash(gh issue create *) ───────────
 
