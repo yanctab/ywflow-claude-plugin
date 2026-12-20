@@ -42,6 +42,17 @@ check_criterion 'ywflow.yaml line 84 contains ${plugin} interpolation' \
 check_criterion 'ywflow.yaml has no "plugin: yanct-claude-plugin" line' \
     "! grep -q '^  plugin: yanct-claude-plugin$' '$YWFLOW_YAML'"
 
+# Criterion 4: review-pr workflow exists and accepts a PR URL
+check_criterion 'ywflow.yaml has a review-pr workflow' \
+    "grep -q '^  review-pr:' '$YWFLOW_YAML'"
+
+check_criterion 'ywflow.yaml review-pr workflow accepts a url argument' \
+    "grep -A 10 '^  review-pr:' '$YWFLOW_YAML' | grep -q 'url'"
+
+# Criterion 5: execute.accepts list is unchanged (still contains url)
+check_criterion 'ywflow.yaml execute workflow accepts url (unchanged)' \
+    "grep -A 10 '^  execute:' '$YWFLOW_YAML' | grep -q 'url'"
+
 echo ""
 if [ $ERRORS -eq 0 ]; then
     echo "All ywflow.yaml tests passed."
