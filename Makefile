@@ -82,6 +82,9 @@ test:
 	@echo "Running model frontmatter tests..."
 	@bash tests/test-model-frontmatter.sh
 	@echo ""
+	@echo "Running prd-researcher no-import tests..."
+	@bash tests/test-prd-researcher-no-claude-md-import.sh
+	@echo ""
 	@echo "Running eval suite tests..."
 	@bash tests/test-evals.sh
 
