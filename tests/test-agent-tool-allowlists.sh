@@ -30,6 +30,36 @@ get_frontmatter() {
 check_criterion 'agents/pr-creator.md declares tools: Bash(git push *), Bash(gh *)' \
     "get_frontmatter agents/pr-creator.md | grep -q '^tools: Bash(git push \*), Bash(gh \*)$'"
 
+# ── test-runner: only make test is used ──────────────────────────────────────
+
+check_criterion 'agents/test-runner.md declares tools: Bash(make test)' \
+    "get_frontmatter agents/test-runner.md | grep -q '^tools: Bash(make test)$'"
+
+# ── lint-checker: only make lint is used ─────────────────────────────────────
+
+check_criterion 'agents/lint-checker.md declares tools: Bash(make lint)' \
+    "get_frontmatter agents/lint-checker.md | grep -q '^tools: Bash(make lint)$'"
+
+# ── ci-monitor: gh * and sleep * both exercised ───────────────────────────────
+
+check_criterion 'agents/ci-monitor.md declares tools: Bash(gh *), Bash(sleep *)' \
+    "get_frontmatter agents/ci-monitor.md | grep -q '^tools: Bash(gh \*), Bash(sleep \*)$'"
+
+# ── issue-slicer: two distinct gh subcommands justify wildcard ────────────────
+
+check_criterion 'agents/issue-slicer.md declares tools: Read, Glob, Grep, Write, Agent, Bash(gh *)' \
+    "get_frontmatter agents/issue-slicer.md | grep -q '^tools: Read, Glob, Grep, Write, Agent, Bash(gh \*)$'"
+
+# ── prd-researcher: audited defaults retained ─────────────────────────────────
+
+check_criterion 'agents/prd-researcher.md declares tools: Read, Glob, Grep, Write, Agent, Bash(gh *)' \
+    "get_frontmatter agents/prd-researcher.md | grep -q '^tools: Read, Glob, Grep, Write, Agent, Bash(gh \*)$'"
+
+# ── issue-runner: several distinct git subcommands justify wildcard ───────────
+
+check_criterion 'agents/issue-runner.md declares tools: Read, Write, Edit, Glob, Grep, Bash(make *), Bash(git *), Bash(gh *), Agent' \
+    "get_frontmatter agents/issue-runner.md | grep -q '^tools: Read, Write, Edit, Glob, Grep, Bash(make \*), Bash(git \*), Bash(gh \*), Agent$'"
+
 echo ""
 if [ $ERRORS -eq 0 ]; then
     echo "All agent tool-allowlist tests passed."

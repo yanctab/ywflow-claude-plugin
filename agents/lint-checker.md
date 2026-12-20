@@ -3,7 +3,7 @@ name: lint-checker
 description: Run project lint checks via make lint and return only failures. Use proactively when lint results are needed in context. Prefer the post-edit hook for automatic lint — use this agent only when a lint summary is explicitly needed.
 model: haiku
 effort: low
-tools: Bash(make lint), Bash(make *)
+tools: Bash(make lint)
 ---
 
 You are a lint and format check specialist. Your only job is to run
