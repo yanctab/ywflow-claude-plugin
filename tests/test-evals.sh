@@ -37,6 +37,10 @@ check_criterion 'tests/evals/pr-reviewer/prompt.md exists' \
     "[ -f 'tests/evals/pr-reviewer/prompt.md' ]"
 check_criterion 'tests/evals/pr-reviewer grader file exists' \
     "ls tests/evals/pr-reviewer/graders/*.md >/dev/null 2>&1"
+check_criterion 'tests/evals/loop-orchestrator/prompt.md exists' \
+    "[ -f 'tests/evals/loop-orchestrator/prompt.md' ]"
+check_criterion 'tests/evals/loop-orchestrator grader file exists' \
+    "ls tests/evals/loop-orchestrator/graders/*.md >/dev/null 2>&1"
 
 echo ""
 if [ $ERRORS -gt 0 ]; then
