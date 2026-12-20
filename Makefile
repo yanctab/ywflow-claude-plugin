@@ -70,6 +70,9 @@ test:
 	@echo "Running hooks refuse-push tests..."
 	@bash tests/test-hooks-refuse-push.sh
 	@echo ""
+	@echo "Running hooks refuse-non-squash-pr-merge tests..."
+	@bash tests/test-hooks-refuse-non-squash.sh
+	@echo ""
 	@echo "Running eval suite tests..."
 	@bash tests/test-evals.sh
 
