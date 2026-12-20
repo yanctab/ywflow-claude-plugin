@@ -35,6 +35,11 @@ check_criterion 'agents/pr-creator.md declares tools: Bash(git push *), Bash(gh 
 check_criterion 'agents/test-runner.md declares tools: Bash(make test)' \
     "get_frontmatter agents/test-runner.md | grep -q '^tools: Bash(make test)$'"
 
+# ── lint-checker: only make lint is used ─────────────────────────────────────
+
+check_criterion 'agents/lint-checker.md declares tools: Bash(make lint)' \
+    "get_frontmatter agents/lint-checker.md | grep -q '^tools: Bash(make lint)$'"
+
 echo ""
 if [ $ERRORS -eq 0 ]; then
     echo "All agent tool-allowlist tests passed."
