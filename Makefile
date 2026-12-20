@@ -85,6 +85,9 @@ test:
 	@echo "Running prd-researcher no-import tests..."
 	@bash tests/test-prd-researcher-no-claude-md-import.sh
 	@echo ""
+	@echo "Running issue-runner no-claude-md-import tests..."
+	@bash tests/test-issue-runner-no-claude-md-import.sh
+	@echo ""
 	@echo "Running eval suite tests..."
 	@bash tests/test-evals.sh
 
