@@ -41,6 +41,12 @@ check_criterion 'plugin.json author.name is "yanctab"' \
 check_criterion 'plugin.json dependencies is a JSON object' \
     "jq -e '.dependencies | type == \"object\"' '$PLUGIN_JSON' > /dev/null"
 
+check_criterion 'plugin.json engines.claudeCode is present (not null)' \
+    "[ \"\$(jq -r '.engines.claudeCode // \"null\"' '$PLUGIN_JSON')\" != 'null' ]"
+
+check_criterion 'plugin.json engines.claudeCode is a non-empty string' \
+    "[ -n \"\$(jq -r '.engines.claudeCode // empty' '$PLUGIN_JSON')\" ]"
+
 echo ""
 if [ $ERRORS -eq 0 ]; then
     echo "All manifest tests passed."
