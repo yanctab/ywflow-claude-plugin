@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # post-edit-lint.sh
 # Runs make lint after Claude edits a source file.
-# Silent on success. Outputs errors on failure so Claude sees them.
+# Silent on success. On failure, writes the errors to stderr and exits 2 so Claude sees them.
 #
 # Hook event: PostToolUse
 # Matcher: Edit|Write|MultiEdit
@@ -19,16 +19,14 @@ if ! grep -q "^lint:" Makefile 2>/dev/null; then
     exit 0
 fi
 
-# Run lint, capture output
-output=$(make lint 2>&1)
-exit_code=$?
-
-if [[ $exit_code -eq 0 ]]; then
-    # Silent on success — nothing added to context
+# Run lint, capture output. The command runs inside `if` so that `set -e`
+# does not end the script before the failure is reported.
+if output=$(make lint 2>&1); then
+    # Silent on success: nothing added to context
     exit 0
-else
-    # Output errors so Claude sees them and can fix
-    echo "Lint failed after file edit:"
-    echo "$output"
-    exit 1
 fi
+
+# PostToolUse hooks reach Claude only through stderr with exit code 2
+echo "Lint failed after file edit:" >&2
+echo "$output" >&2
+exit 2
