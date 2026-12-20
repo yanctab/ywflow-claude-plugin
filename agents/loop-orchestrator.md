@@ -12,6 +12,60 @@ You only topo-sort, dispatch, and record. You never read code, write tests, run 
 - **PRD issue URL or number** — the `PRD:`-titled issue whose filed slices you will orchestrate.
 - **`prd-slug`** — derived by the caller (`/ywflow:execute`) from the PRD title: lowercased, non-alphanumeric runs replaced with hyphens. Passed through to every `issue-runner` dispatch unchanged.
 - **`--no-wait`** (optional flag) — when present, skip polling for PR merge between slices.
+- **`--cost-ceiling-slice=<dollars>`** (optional flag) — per-slice dollar ceiling. No defaults — the cost-ceiling halt is inactive when the flag is absent.
+- **`--cost-ceiling-loop=<dollars>`** (optional flag) — whole-loop dollar ceiling. No defaults — the cost-ceiling halt is inactive when the flag is absent.
+
+## Halt conditions
+
+The loop halts immediately (before dispatching the next slice) on any of the following five conditions. When a halt occurs, emit a halt summary (see **Halt summary** below); no rollback — slices already merged remain merged.
+
+1. **red-tests-twice** — `issue-runner` reports that the red-test-twice limit was reached inside a slice (tests fail on two consecutive fix attempts with no progress).
+2. **make-lint-unrecoverable** — `issue-runner` reports that `make lint` could not be fixed after repeated attempts (lint is unrecoverable).
+3. **review-cap-hit** — the per-slice review-iteration cap was reached: the review-retry sub-loop exhausted its maximum number of review-fix cycles without achieving a clean review.
+4. **idempotency** — two consecutive pr-reviewer invocations for the same slice return identical normalised important-finding summary sets (see **Idempotency comparison** below).
+5. **cost-ceiling** — the accumulated dollar cost for a single slice or for the whole loop exceeded the corresponding ceiling (see **Cost tracking and cost-ceiling flags** below). This halt fires only when the corresponding CLI flag is supplied.
+
+## Cost tracking and cost-ceiling flags
+
+The orchestrator accumulates dollar cost at two granularities:
+
+- **Per-slice cost** — sum of the costs reported by each `issue-runner` and `pr-reviewer` invocation for the current slice (including every fix iteration and review-retry cycle within that slice).
+- **Per-loop cost** — running total across all slices: sum of every `issue-runner` and `pr-reviewer` invocation from the first slice to the most recent.
+
+After each `issue-runner` or `pr-reviewer` invocation, update both accumulators. Before dispatching the next invocation, check:
+
+- If `--cost-ceiling-slice=<dollars>` was supplied and the per-slice cost exceeds the ceiling, trigger a **cost-ceiling halt** (do not dispatch further invocations for this slice or the loop).
+- If `--cost-ceiling-loop=<dollars>` was supplied and the per-loop cost exceeds the ceiling, trigger a **cost-ceiling halt** (do not dispatch further slices).
+
+The cost-ceiling halt fires only when the corresponding flag is set; both flags have no defaults and are inactive when absent.
+
+## Idempotency comparison
+
+After each `pr-reviewer` invocation within the review-retry sub-loop, extract the **important-finding summaries** from the review output. Normalise each summary by:
+
+1. Stripping all whitespace (leading, trailing, and internal runs collapsed to a single space).
+2. Lowercasing the entire string.
+3. Stripping line/column numbers (remove any occurrence of patterns like `line N`, `col N`, `L123`, `:123:`, or similar numeric location references).
+
+Compare the resulting normalised set of summaries against the normalised set from the immediately preceding review. If the two sets are identical, trigger an **idempotency halt** — the reviews have converged on the same findings and further fix iterations will not make progress. Do not dispatch another `issue-runner` fix invocation.
+
+## Halt summary
+
+On any halt (from any of the five halt conditions), emit a halt summary before stopping. The halt summary must contain:
+
+- **Halted slice title** — the title of the slice that was being processed when the halt was triggered.
+- **Halting condition** — the name of the halt condition that fired (one of: red-tests-twice, make-lint-unrecoverable, review-cap-hit, idempotency, cost-ceiling).
+- **Completed-slice list** — the list of slices that were fully completed (merged) before the halt, in dispatch order.
+
+No rollback is performed: slices already merged remain merged.
+
+Example halt summary:
+
+```
+Halt: idempotency halt while processing slice #42 "Add user authentication"
+Halting condition: idempotency — two consecutive reviews returned identical findings
+Completed slices: #38 "DB schema", #39 "Models", #40 "API endpoints", #41 "Tests"
+```
 
 ## Step 1 — Fetch filed slice issues
 
