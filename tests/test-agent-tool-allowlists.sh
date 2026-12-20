@@ -50,10 +50,10 @@ check_criterion 'agents/ci-monitor.md declares tools: Bash(gh *), Bash(sleep *)'
 check_criterion 'agents/issue-slicer.md declares tools: Read, Glob, Grep, Write, Agent, Bash(gh *)' \
     "get_frontmatter agents/issue-slicer.md | grep -q '^tools: Read, Glob, Grep, Write, Agent, Bash(gh \*)$'"
 
-# ── prd-researcher: audited defaults retained ─────────────────────────────────
+# ── prd-researcher: Bash(gh *) narrowed to Bash(gh issue create *) ───────────
 
-check_criterion 'agents/prd-researcher.md declares tools: Read, Glob, Grep, Write, Agent, Bash(gh *)' \
-    "get_frontmatter agents/prd-researcher.md | grep -q '^tools: Read, Glob, Grep, Write, Agent, Bash(gh \*)$'"
+check_criterion 'agents/prd-researcher.md declares tools: Read, Glob, Grep, Write, Agent, Bash(gh issue create *)' \
+    "get_frontmatter agents/prd-researcher.md | grep -q '^tools: Read, Glob, Grep, Write, Agent, Bash(gh issue create \*)$'"
 
 # ── issue-runner: Bash(gh *) narrowed to Bash(gh issue view *) ───────────────
 
