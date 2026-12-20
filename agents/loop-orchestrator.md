@@ -25,6 +25,16 @@ The loop halts immediately (before dispatching the next slice) on any of the fol
 4. **idempotency** — two consecutive pr-reviewer invocations for the same slice return identical normalised important-finding summary sets (see **Idempotency comparison** below).
 5. **cost-ceiling** — the accumulated dollar cost for a single slice or for the whole loop exceeded the corresponding ceiling (see **Cost tracking and cost-ceiling flags** below). This halt fires only when the corresponding CLI flag is supplied.
 
+## Idempotency comparison
+
+After each `pr-reviewer` invocation within the review-retry sub-loop, extract the **important-finding summaries** from the review output. Normalise each summary by:
+
+1. Stripping all whitespace (leading, trailing, and internal runs collapsed to a single space).
+2. Lowercasing the entire string.
+3. Stripping line/column numbers (remove any occurrence of patterns like `line N`, `col N`, `L123`, `:123:`, or similar numeric location references).
+
+Compare the resulting normalised set of summaries against the normalised set from the immediately preceding review. If the two sets are identical, trigger an **idempotency halt** — the reviews have converged on the same findings and further fix iterations will not make progress. Do not dispatch another `issue-runner` fix invocation.
+
 ## Step 1 — Fetch filed slice issues
 
 Run:

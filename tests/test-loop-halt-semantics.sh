@@ -39,6 +39,20 @@ check_criterion 'halt condition: idempotency' \
 check_criterion 'halt condition: cost-ceiling' \
     "grep -qi 'cost.ceiling\|cost ceiling' '$FILE'"
 
+# ── Criterion 3: idempotency comparison algorithm documented ─────────────────
+
+check_criterion 'idempotency: strip whitespace normalisation described' \
+    "grep -qi 'strip.*whitespace\|whitespace.*strip' '$FILE'"
+
+check_criterion 'idempotency: lowercase normalisation described' \
+    "grep -qi 'lowercase\|lower.case\|lower case' '$FILE'"
+
+check_criterion 'idempotency: strip line/column numbers described' \
+    "grep -qi 'line.*column\|column.*line\|strip.*line\|strip.*column' '$FILE'"
+
+check_criterion 'idempotency: compare as sets/strings across consecutive reviews' \
+    "grep -qi 'consecutive\|identical.*set\|set.*identical' '$FILE'"
+
 # ── Criterion 2: both cost-ceiling flags documented + "no defaults/inactive" ──
 
 check_criterion 'cost-ceiling flag --cost-ceiling-slice documented' \
