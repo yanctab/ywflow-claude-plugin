@@ -76,5 +76,4 @@ workflow:
         - --model
         - ${execute_model}
         - --worktree
-        - execute-session
-        - "/${plugin}:execute ${issue}"
+      prompt: "/${plugin}:execute ${issue}"
