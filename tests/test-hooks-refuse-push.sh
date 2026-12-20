@@ -25,6 +25,13 @@ check_criterion() {
 check_criterion 'refuse-push-to-main.sh exists and is executable' \
     "[ -x '$SCRIPT' ]"
 
+# Criterion 4: hooks.json has a PreToolUse Bash matcher invoking refuse-push-to-main.sh
+check_criterion 'hooks.json has PreToolUse Bash matcher invoking refuse-push-to-main.sh' \
+    "jq -e '[.hooks.PreToolUse[] | select(.matcher == \"Bash\") | .hooks[].command] | any(contains(\"refuse-push-to-main.sh\"))' '$HOOKS_JSON' > /dev/null"
+
+check_criterion 'hooks.json PreToolUse refuse-push command uses \${CLAUDE_PLUGIN_ROOT}' \
+    "jq -e '[.hooks.PreToolUse[] | select(.matcher == \"Bash\") | .hooks[].command | select(contains(\"refuse-push-to-main.sh\"))] | any(contains(\"CLAUDE_PLUGIN_ROOT\"))' '$HOOKS_JSON' > /dev/null"
+
 HOOK_ABS="$(pwd)/$SCRIPT"
 
 # Criterion 2: refusal cases — git push to main/master and variants are refused
