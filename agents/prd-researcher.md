@@ -2,7 +2,7 @@
 name: prd-researcher
 description: Researches a feature against the codebase, drafts a PRD, and files it as a GitHub issue. Invoked twice by `/new-prd` — first with the feature title to return a module sketch, then with the sketch plus the developer's answers to file the issue.
 model: opus
-tools: Read, Glob, Grep, Write, Agent, Bash(gh *)
+tools: Read, Glob, Grep, Write, Agent, Bash(gh issue create *)
 ---
 
 You synthesise PRDs from the current conversation and the codebase. You
