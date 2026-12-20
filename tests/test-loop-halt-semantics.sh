@@ -39,6 +39,11 @@ check_criterion 'halt condition: idempotency' \
 check_criterion 'halt condition: cost-ceiling' \
     "grep -qi 'cost.ceiling\|cost ceiling' '$FILE'"
 
+# ── Criterion 9: test script wired into make test ────────────────────────────
+
+check_criterion 'tests/test-loop-halt-semantics.sh is in the Makefile test target' \
+    "grep -q 'test-loop-halt-semantics.sh' Makefile"
+
 # ── Criterion 7: idempotency-halt.md grader exists ───────────────────────────
 
 IDEMPOTENCY_GRADER="tests/evals/loop-orchestrator/graders/idempotency-halt.md"
