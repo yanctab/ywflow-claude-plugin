@@ -54,6 +54,9 @@ test:
 	@echo ""
 	@echo "Running ywflow.yaml tests..."
 	@bash tests/test-ywflow-yaml.sh
+	@echo ""
+	@echo "Running hooks refuse-commit tests..."
+	@bash tests/test-hooks-refuse-commit.sh
 
 ## clean - nothing to clean for a plugin
 clean:
