@@ -73,6 +73,9 @@ test:
 	@echo "Running hooks refuse-non-squash-pr-merge tests..."
 	@bash tests/test-hooks-refuse-non-squash.sh
 	@echo ""
+	@echo "Running model frontmatter tests..."
+	@bash tests/test-model-frontmatter.sh
+	@echo ""
 	@echo "Running eval suite tests..."
 	@bash tests/test-evals.sh
 

@@ -1,6 +1,7 @@
 ---
 name: issue-slicer
 description: Breaks a PRD GitHub issue into vertical-slice implementation issues and files them. Invoked by /prd-to-issues in four shapes — draft (fetch PRD, explore, propose breakdown), revise (update breakdown from developer notes), enrich (extract per-file interface context for approved slices), file (create issues in dependency order).
+model: opus
 tools: Read, Glob, Grep, Write, Agent, Bash(gh *)
 ---
 

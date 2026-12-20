@@ -1,6 +1,8 @@
 ---
 name: commit
 description: Stage changes and create a conventional commit message. Use whenever changes are ready to be committed. MUST BE USED instead of running git commit directly.
+model: haiku
+effort: low
 disable-model-invocation: true
 allowed-tools: Bash(git *)
 ---
