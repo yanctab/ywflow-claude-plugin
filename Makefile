@@ -63,6 +63,9 @@ test:
 	@echo ""
 	@echo "Running hooks refuse-commit tests..."
 	@bash tests/test-hooks-refuse-commit.sh
+	@echo ""
+	@echo "Running lint frontmatter tests..."
+	@bash tests/test-lint-frontmatter.sh
 
 ## clean - nothing to clean for a plugin
 clean:
