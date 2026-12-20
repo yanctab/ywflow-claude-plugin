@@ -32,6 +32,10 @@ check_criterion 'hooks.json has PreToolUse Bash matcher invoking refuse-push-to-
 check_criterion 'hooks.json PreToolUse refuse-push command uses \${CLAUDE_PLUGIN_ROOT}' \
     "jq -e '[.hooks.PreToolUse[] | select(.matcher == \"Bash\") | .hooks[].command | select(contains(\"refuse-push-to-main.sh\"))] | any(contains(\"CLAUDE_PLUGIN_ROOT\"))' '$HOOKS_JSON' > /dev/null"
 
+# Criterion 5: existing PostToolUse entry is unchanged
+check_criterion 'hooks.json PostToolUse Edit|Write|MultiEdit entry is unchanged' \
+    "jq -e '.hooks.PostToolUse[] | select(.matcher == \"Edit|Write|MultiEdit\") | .hooks[0].command | contains(\"post-edit-lint.sh\")' '$HOOKS_JSON' > /dev/null"
+
 HOOK_ABS="$(pwd)/$SCRIPT"
 
 # Criterion 2: refusal cases — git push to main/master and variants are refused
