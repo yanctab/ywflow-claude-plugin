@@ -1,7 +1,8 @@
 #!/bin/bash
 
-# Test suite for .claude/CLAUDE.md import reference (issue #57)
-# Validates that the hardcoded cache path has been replaced with ${CLAUDE_PLUGIN_ROOT}
+# Test suite for .claude/CLAUDE.md import reference (issue #78)
+# Validates that the broken ${CLAUDE_PLUGIN_ROOT} import has been removed and
+# exactly one @../CLAUDE.md line remains.
 
 CLAUDE_MD=".claude/CLAUDE.md"
 ERRORS=0
@@ -20,13 +21,13 @@ check_criterion() {
     fi
 }
 
-# Criterion 1: line 4 reads exactly @${CLAUDE_PLUGIN_ROOT}/CLAUDE.md
-check_criterion 'line 4 reads @${CLAUDE_PLUGIN_ROOT}/CLAUDE.md' \
-    "[ \"\$(sed -n '4p' '$CLAUDE_MD')\" = '@\${CLAUDE_PLUGIN_ROOT}/CLAUDE.md' ]"
+# Criterion 1: exactly one @../CLAUDE.md line in the file
+check_criterion 'exactly one @../CLAUDE.md line' \
+    "[ \"\$(grep -c '^@\.\./CLAUDE\.md$' '$CLAUDE_MD')\" = '1' ]"
 
-# Criterion 2: old hardcoded path no longer appears anywhere in the file
-check_criterion 'no hardcoded cache path in the file' \
-    "! grep -q '~/.claude/plugins/cache/' '$CLAUDE_MD'"
+# Criterion 2: no ${CLAUDE_PLUGIN_ROOT} imports anywhere in the file
+check_criterion 'no ${CLAUDE_PLUGIN_ROOT} imports in the file' \
+    "! grep -q 'CLAUDE_PLUGIN_ROOT' '$CLAUDE_MD'"
 
 # Criterion 3: no other lines modified — verify other known content is intact
 check_criterion 'line 1 is "# Claude Code Context" (unchanged)' \
