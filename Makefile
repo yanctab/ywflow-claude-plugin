@@ -93,6 +93,9 @@ test:
 	@echo ""
 	@echo "Running eval suite tests..."
 	@bash tests/test-evals.sh
+	@echo ""
+	@echo "Running commit skill tests..."
+	@bash tests/test-commit-skill-no-claude-md-import.sh
 
 ## clean - nothing to clean for a plugin
 clean:
