@@ -31,7 +31,11 @@ your local development environment.
 ### The development loop
 
 ```
-Write CLAUDE.md → /init-project → /new-prd → /prd-to-issues → /execute <issue>
+Write CLAUDE.md → /init-project → /new-prd → /prd-to-issues → /execute <slice-or-PRD>
+                                                                 │
+                                           slice issue URL ──────┼────▶ single-slice path: issue-runner → pr-reviewer → PR
+                                                                 │
+                                           PRD issue URL ────────┴────▶ loop path: loop-orchestrator serialises every slice
 ```
 
 Each phase has a clear purpose and produces a concrete artifact:
@@ -65,16 +69,37 @@ blocked-by, user stories covered, layers touched), iterates with you
 until you approve, then files each slice as its own issue in
 dependency order so *Blocked by* fields reference real issue numbers.
 
-**`/execute`** implements a single GitHub issue using test-driven
-development. It takes an issue number or URL as input, hands off to
-the issue-runner subagent, and prints the resulting PR URL. The agent
-rejects PRD issues (run `/prd-to-issues` on those first), creates a
-branch, then runs a red-green-[refactor] loop per acceptance criterion
-on the issue: write one failing test, write the minimum code to make
-it pass, commit, optionally refactor only the code just written.
-Every test and every line of code traces back to an acceptance
-criterion on the issue — no speculative features. One issue, one
+**`/execute`** takes a GitHub issue URL and dispatches by title. A
+slice issue hands off to the issue-runner subagent: creates a feature
+branch, runs a red-green-[refactor] loop per acceptance criterion
+(write one failing test, write the minimum code, commit, optionally
+refactor only the code just written), rebases on `origin/main`, opens
+a squash-merge PR. Every test and every line of code traces back to
+an acceptance criterion on the issue — no speculative features.
+
+A PRD issue (title prefixed `PRD:`) hands off instead to the
+loop-orchestrator subagent, which fetches every slice issue filed
+against that PRD, builds a dependency DAG from the `Blocked by`
+sections, topologically sorts, and dispatches issue-runner to each
+slice serially. Between slices it pauses for merge (poll
+`gh pr view --json state`) unless `--no-wait` is set. One PRD, one
+unattended end-to-end run, every slice shipped as its own
 squash-merged PR.
+
+Every PR issue-runner opens — in either path — is reviewed
+automatically by the pr-reviewer subagent (Opus, high effort), which
+runs `/code-review` and maps the findings to a verdict:
+`approved` / `needs-fix` / `halt`. On `needs-fix`, a bounded fix step
+runs and the PR is re-reviewed, hard-capped at two review iterations
+per slice. The loop halts cleanly on any of five conditions: review
+iteration cap hit, red tests twice in a cycle, lint cannot be made
+green, idempotency (identical important-finding set on two consecutive
+reviews), or a flag-gated per-slice / per-loop cost ceiling exceeded.
+
+**`/review-pr <pr-url>`** runs the pr-reviewer standalone on any PR
+and reports the same structured verdict with verbatim findings. Not
+wired into the loop — use it to grade a PR before merging, or to
+re-review one after fixes.
 
 ### Context management
 
@@ -92,6 +117,15 @@ Subagents keep verbose output out of the main session:
   tracer-bullet slices, and files each approved slice as a GitHub
   issue. The main session only sees the slice breakdown and the
   filed issue URLs.
+- **loop-orchestrator** — for `/execute <prd-url>`: topo-sorts the
+  PRD's filed slices, dispatches issue-runner per slice, pauses for
+  merge between slices, and reports the completed-slice list and any
+  halting condition. Narrow tool allowlist — the orchestrator cannot
+  `Read`, `Edit`, or run `make`; everything is delegated.
+- **pr-reviewer** — runs `/code-review` at Opus high effort after
+  every issue-runner PR, returns a verdict (`approved` / `needs-fix` /
+  `halt`) with findings verbatim. Also surfaced standalone via
+  `/review-pr`.
 - **pr-creator** — opens the GitHub PR and returns only the PR URL.
 - **test-runner** — runs `make test`, returns only failing test names and
   error messages. If all tests pass you see two words: `All tests passed.`
@@ -102,6 +136,20 @@ Subagents keep verbose output out of the main session:
 The **post-edit hook** runs `make lint` automatically after every file
 edit. It is silent on success — nothing enters the context. On failure
 it outputs the lint errors so Claude can fix them before moving on.
+
+**PreToolUse hooks** enforce the branch-safety rules at the tool-call
+boundary — Claude literally cannot bypass them regardless of model or
+prose instruction. Five hooks are installed by `/init-project`:
+
+- `git commit` on `main` / `master` — refused
+- `git push` to `main` / `master` — refused
+- `git merge` of any kind — refused (squash-merge via `gh pr merge --squash`)
+- `gh pr merge` without `--squash` — refused
+- `gh pr create` when the branch is behind `origin/main` — refused with a rebase recipe
+
+Together with the narrow tool allowlists on every workflow agent,
+these make the "never commit to main, never non-squash-merge, rebase
+before PR" rules unbypassable rather than policy-by-politeness.
 
 ### Packaging is iterative
 
