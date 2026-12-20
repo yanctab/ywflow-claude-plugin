@@ -108,6 +108,12 @@ test:
 	@echo ""
 	@echo "Running review-pr skill tests..."
 	@bash tests/test-review-pr-skill.sh
+	@echo ""
+	@echo "Running loop-orchestrator frontmatter tests..."
+	@bash tests/test-loop-orchestrator-frontmatter.sh
+	@echo ""
+	@echo "Running execute dispatch tests..."
+	@bash tests/test-execute-dispatch.sh
 
 ## clean - nothing to clean for a plugin
 clean:
