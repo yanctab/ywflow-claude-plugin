@@ -102,6 +102,10 @@ On acceptance, parse:
   plus a one-sentence change description; use to orient implementation
   without needing to explore the codebase first; do not be constrained
   if TDD or the codebase reveals a better path)
+- Optional `prd-slug` input: a loop-mode caller may pass this to
+  namespace the branch under the parent PRD. When `prd-slug` is
+  present the branch becomes `<type>/<prd-slug>/<slice-slug>`;
+  when it is absent the branch shape is unchanged.
 
 ### Step 2 — Project context
 
@@ -119,6 +123,11 @@ git checkout -b <type>/<slug>
 - Type: infer from the issue title (`add` / `create` / `new` → feat;
   `fix` / `bug` → fix; `refactor` → refactor; default feat).
 - Slug: title lowercased, non-alphanumerics to hyphens, max 40 chars.
+
+Branch shape depends on whether a `prd-slug` was passed:
+
+- With `prd-slug` (loop-mode): `<type>/<prd-slug>/<slice-slug>`
+- Without `prd-slug` (standalone): `<type>/<slice-slug>`
 
 ### Step 4 — Red-green loop, one criterion at a time
 
