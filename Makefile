@@ -40,6 +40,9 @@ test:
 	@echo "Running prd-researcher tempfile tests..."
 	@bash tests/test-prd-researcher-tempfile.sh
 	@echo ""
+	@echo "Running issue-slicer tempfile tests..."
+	@bash tests/test-issue-slicer-tempfile.sh
+	@echo ""
 	@echo "Running init-project tests..."
 	@bash tests/test-init-project.sh
 	@echo ""
