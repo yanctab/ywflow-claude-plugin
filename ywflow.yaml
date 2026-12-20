@@ -1,17 +1,17 @@
 context:
-  planning_model: Opus
-  breakdown_model: Sonnet
-  execute_model: Sonnet
+  planning_model: claude-opus-4-7
+  breakdown_model: claude-sonnet-4-6
+  execute_model: claude-sonnet-4-6
   project_dir: ${cwd}
   plugin: ywflow
 
 cli:
   command: claude
 
-plugins:
-  - name: local-skills
-    source: local
-    path: .claude/skills
+setup:
+  install-plugin:
+    script: "claude plugin install ywflow-dev@yanctab-marketplace && sudo apt install -y gh"
+    description: "Install the ywflow-dev@yanctab-marketplace Claude plugin"
 
 workflow:
   session:
