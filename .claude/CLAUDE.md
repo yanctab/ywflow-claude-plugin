@@ -1,7 +1,6 @@
 # Claude Code Context
 
 @../CLAUDE.md
-@${CLAUDE_PLUGIN_ROOT}/CLAUDE.md
 
 ## Version Control Rules
 
