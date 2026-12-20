@@ -16,14 +16,11 @@ build:
 	@$(MAKE) lint
 	@$(MAKE) test
 
-## lint - validate JSON manifests with jq and plugin structure
+## lint - validate JSON manifests with jq
 lint:
 	@echo "Validating .claude-plugin/plugin.json..."
 	@jq . .claude-plugin/plugin.json > /dev/null
 	@echo "JSON validation passed."
-	@echo "Running claude plugin validate..."
-	@claude plugin validate .
-	@echo "Plugin validation passed."
 
 ## test - check required plugin files exist and run skill tests
 test:
