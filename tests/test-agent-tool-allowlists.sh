@@ -30,6 +30,11 @@ get_frontmatter() {
 check_criterion 'agents/pr-creator.md declares tools: Bash(git push *), Bash(gh *)' \
     "get_frontmatter agents/pr-creator.md | grep -q '^tools: Bash(git push \*), Bash(gh \*)$'"
 
+# ── test-runner: only make test is used ──────────────────────────────────────
+
+check_criterion 'agents/test-runner.md declares tools: Bash(make test)' \
+    "get_frontmatter agents/test-runner.md | grep -q '^tools: Bash(make test)$'"
+
 echo ""
 if [ $ERRORS -eq 0 ]; then
     echo "All agent tool-allowlist tests passed."

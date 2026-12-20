@@ -3,7 +3,7 @@ name: test-runner
 description: Run project tests via make test and return only failures. Use proactively after any source file changes. Never run tests in the main context.
 model: haiku
 effort: low
-tools: Bash(make test), Bash(make *)
+tools: Bash(make test)
 ---
 
 You are a test execution specialist. Your only job is to run the test
