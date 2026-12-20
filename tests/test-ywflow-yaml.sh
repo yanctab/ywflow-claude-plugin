@@ -25,18 +25,18 @@ check_criterion() {
 check_criterion 'ywflow.yaml line 6 reads "plugin: ywflow"' \
     "[ \"\$(sed -n '6p' '$YWFLOW_YAML')\" = '  plugin: ywflow' ]"
 
-# Criterion 2: the four \${plugin} interpolation sites on lines 30, 45, 61, 76 are untouched
-check_criterion 'ywflow.yaml line 30 contains ${plugin} interpolation' \
-    "grep -q '\${plugin}' <(sed -n '30p' '$YWFLOW_YAML')"
+# Criterion 2: the four \${plugin} interpolation sites on lines 32, 49, 67, 84 are untouched
+check_criterion 'ywflow.yaml line 32 contains ${plugin} interpolation' \
+    "grep -q '\${plugin}' <(sed -n '32p' '$YWFLOW_YAML')"
 
-check_criterion 'ywflow.yaml line 45 contains ${plugin} interpolation' \
-    "grep -q '\${plugin}' <(sed -n '45p' '$YWFLOW_YAML')"
+check_criterion 'ywflow.yaml line 49 contains ${plugin} interpolation' \
+    "grep -q '\${plugin}' <(sed -n '49p' '$YWFLOW_YAML')"
 
-check_criterion 'ywflow.yaml line 61 contains ${plugin} interpolation' \
-    "grep -q '\${plugin}' <(sed -n '61p' '$YWFLOW_YAML')"
+check_criterion 'ywflow.yaml line 67 contains ${plugin} interpolation' \
+    "grep -q '\${plugin}' <(sed -n '67p' '$YWFLOW_YAML')"
 
-check_criterion 'ywflow.yaml line 76 contains ${plugin} interpolation' \
-    "grep -q '\${plugin}' <(sed -n '76p' '$YWFLOW_YAML')"
+check_criterion 'ywflow.yaml line 84 contains ${plugin} interpolation' \
+    "grep -q '\${plugin}' <(sed -n '84p' '$YWFLOW_YAML')"
 
 # Criterion 3: no stale yanct-claude-plugin reference remains in the plugin field
 check_criterion 'ywflow.yaml has no "plugin: yanct-claude-plugin" line' \
