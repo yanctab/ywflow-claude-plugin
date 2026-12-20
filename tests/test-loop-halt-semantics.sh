@@ -39,6 +39,20 @@ check_criterion 'halt condition: idempotency' \
 check_criterion 'halt condition: cost-ceiling' \
     "grep -qi 'cost.ceiling\|cost ceiling' '$FILE'"
 
+# ── Criterion 2: both cost-ceiling flags documented + "no defaults/inactive" ──
+
+check_criterion 'cost-ceiling flag --cost-ceiling-slice documented' \
+    "grep -q -- '--cost-ceiling-slice' '$FILE'"
+
+check_criterion 'cost-ceiling flag --cost-ceiling-loop documented' \
+    "grep -q -- '--cost-ceiling-loop' '$FILE'"
+
+check_criterion '"no defaults" prose present (or equivalent)' \
+    "grep -qi 'no default' '$FILE'"
+
+check_criterion '"inactive" prose present (without flag)' \
+    "grep -qi 'inactive' '$FILE'"
+
 echo ""
 if [ $ERRORS -eq 0 ]; then
     echo "All loop halt-semantics tests passed."

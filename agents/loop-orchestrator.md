@@ -12,6 +12,8 @@ You only topo-sort, dispatch, and record. You never read code, write tests, run 
 - **PRD issue URL or number** — the `PRD:`-titled issue whose filed slices you will orchestrate.
 - **`prd-slug`** — derived by the caller (`/ywflow:execute`) from the PRD title: lowercased, non-alphanumeric runs replaced with hyphens. Passed through to every `issue-runner` dispatch unchanged.
 - **`--no-wait`** (optional flag) — when present, skip polling for PR merge between slices.
+- **`--cost-ceiling-slice=<dollars>`** (optional flag) — per-slice dollar ceiling. No defaults — the cost-ceiling halt is inactive when the flag is absent.
+- **`--cost-ceiling-loop=<dollars>`** (optional flag) — whole-loop dollar ceiling. No defaults — the cost-ceiling halt is inactive when the flag is absent.
 
 ## Halt conditions
 
