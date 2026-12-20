@@ -45,6 +45,9 @@ check_criterion 'agents/prd-researcher.md declares model: opus' \
 check_criterion 'agents/issue-slicer.md declares model: opus' \
     "get_frontmatter agents/issue-slicer.md | grep -q '^model: opus$'"
 
+check_criterion 'agents/loop-orchestrator.md declares model: opus' \
+    "get_frontmatter agents/loop-orchestrator.md | grep -q '^model: opus$'"
+
 # ── Sonnet: TDD implementation skills and agent ──────────────────────────────
 
 check_criterion 'skills/execute/SKILL.md declares model: sonnet' \
