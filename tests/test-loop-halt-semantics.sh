@@ -39,6 +39,17 @@ check_criterion 'halt condition: idempotency' \
 check_criterion 'halt condition: cost-ceiling' \
     "grep -qi 'cost.ceiling\|cost ceiling' '$FILE'"
 
+# ── Criterion 4: per-slice and per-loop cost accumulation documented ─────────
+
+check_criterion 'cost accumulation across issue-runner invocations described' \
+    "grep -qi 'issue.runner.*cost\|cost.*issue.runner' '$FILE'"
+
+check_criterion 'cost accumulation across pr-reviewer invocations described' \
+    "grep -qi 'pr.reviewer.*cost\|cost.*pr.reviewer' '$FILE'"
+
+check_criterion 'cost-ceiling halt fires only when corresponding flag is set' \
+    "grep -qi 'corresponding.*flag\|flag.*fires\|only.*when.*flag\|fires.*only.*when' '$FILE'"
+
 # ── Criterion 3: idempotency comparison algorithm documented ─────────────────
 
 check_criterion 'idempotency: strip whitespace normalisation described' \

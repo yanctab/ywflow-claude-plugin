@@ -25,6 +25,20 @@ The loop halts immediately (before dispatching the next slice) on any of the fol
 4. **idempotency** — two consecutive pr-reviewer invocations for the same slice return identical normalised important-finding summary sets (see **Idempotency comparison** below).
 5. **cost-ceiling** — the accumulated dollar cost for a single slice or for the whole loop exceeded the corresponding ceiling (see **Cost tracking and cost-ceiling flags** below). This halt fires only when the corresponding CLI flag is supplied.
 
+## Cost tracking and cost-ceiling flags
+
+The orchestrator accumulates dollar cost at two granularities:
+
+- **Per-slice cost** — sum of the costs reported by each `issue-runner` and `pr-reviewer` invocation for the current slice (including every fix iteration and review-retry cycle within that slice).
+- **Per-loop cost** — running total across all slices: sum of every `issue-runner` and `pr-reviewer` invocation from the first slice to the most recent.
+
+After each `issue-runner` or `pr-reviewer` invocation, update both accumulators. Before dispatching the next invocation, check:
+
+- If `--cost-ceiling-slice=<dollars>` was supplied and the per-slice cost exceeds the ceiling, trigger a **cost-ceiling halt** (do not dispatch further invocations for this slice or the loop).
+- If `--cost-ceiling-loop=<dollars>` was supplied and the per-loop cost exceeds the ceiling, trigger a **cost-ceiling halt** (do not dispatch further slices).
+
+The cost-ceiling halt fires only when the corresponding flag is set; both flags have no defaults and are inactive when absent.
+
 ## Idempotency comparison
 
 After each `pr-reviewer` invocation within the review-retry sub-loop, extract the **important-finding summaries** from the review output. Normalise each summary by:
