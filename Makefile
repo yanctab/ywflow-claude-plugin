@@ -72,6 +72,9 @@ test:
 	@echo ""
 	@echo "Running hooks refuse-non-squash-pr-merge tests..."
 	@bash tests/test-hooks-refuse-non-squash.sh
+	@echo ""
+	@echo "Running eval suite tests..."
+	@bash tests/test-evals.sh
 
 ## clean - nothing to clean for a plugin
 clean:
