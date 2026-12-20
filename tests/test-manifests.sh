@@ -38,6 +38,9 @@ check_criterion 'plugin.json license is "MIT"' \
 check_criterion 'plugin.json author.name is "yanctab"' \
     "[ \"\$(jq -r '.author.name' '$PLUGIN_JSON')\" = 'yanctab' ]"
 
+check_criterion 'plugin.json dependencies is a JSON object' \
+    "jq -e '.dependencies | type == \"object\"' '$PLUGIN_JSON' > /dev/null"
+
 echo ""
 if [ $ERRORS -eq 0 ]; then
     echo "All manifest tests passed."
