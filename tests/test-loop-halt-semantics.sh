@@ -39,6 +39,35 @@ check_criterion 'halt condition: idempotency' \
 check_criterion 'halt condition: cost-ceiling' \
     "grep -qi 'cost.ceiling\|cost ceiling' '$FILE'"
 
+# ── Criterion 7: idempotency-halt.md grader exists ───────────────────────────
+
+IDEMPOTENCY_GRADER="tests/evals/loop-orchestrator/graders/idempotency-halt.md"
+
+check_criterion 'tests/evals/loop-orchestrator/graders/idempotency-halt.md exists' \
+    "[ -f '$IDEMPOTENCY_GRADER' ]"
+
+check_criterion 'idempotency-halt grader has type: llm frontmatter' \
+    "grep -q 'type: llm' '$IDEMPOTENCY_GRADER'"
+
+check_criterion 'idempotency-halt grader describes idempotency halt scenario' \
+    "grep -qi 'idempoten' '$IDEMPOTENCY_GRADER'"
+
+# ── Criterion 8: cost-ceiling-halt.md grader exists ──────────────────────────
+
+COST_GRADER="tests/evals/loop-orchestrator/graders/cost-ceiling-halt.md"
+
+check_criterion 'tests/evals/loop-orchestrator/graders/cost-ceiling-halt.md exists' \
+    "[ -f '$COST_GRADER' ]"
+
+check_criterion 'cost-ceiling-halt grader has type: llm frontmatter' \
+    "grep -q 'type: llm' '$COST_GRADER'"
+
+check_criterion 'cost-ceiling-halt grader covers no-flag case' \
+    "grep -qi 'no.*flag\|without.*flag\|absent.*flag\|flag.*absent\|no.*ceiling.*flag' '$COST_GRADER'"
+
+check_criterion 'cost-ceiling-halt grader covers flag-set case' \
+    "grep -qi 'with.*flag\|flag.*set\|ceiling.*loop\|cost.ceiling.loop' '$COST_GRADER'"
+
 # ── Criterion 5: halt summary shape documented ───────────────────────────────
 
 check_criterion 'halt summary: slice title mentioned' \
