@@ -85,6 +85,14 @@ check_criterion 'agents/ci-monitor.md declares model: haiku' \
 check_criterion 'agents/ci-monitor.md declares effort: low' \
     "get_frontmatter agents/ci-monitor.md | grep -q '^effort: low$'"
 
+# ── Opus + effort: high: pr-reviewer agent ───────────────────────────────────
+
+check_criterion 'agents/pr-reviewer.md declares model: opus' \
+    "get_frontmatter agents/pr-reviewer.md | grep -q '^model: opus$'"
+
+check_criterion 'agents/pr-reviewer.md declares effort: high' \
+    "get_frontmatter agents/pr-reviewer.md | grep -q '^effort: high$'"
+
 echo ""
 if [ $ERRORS -eq 0 ]; then
     echo "All model-frontmatter tests passed."
