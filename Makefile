@@ -55,8 +55,14 @@ test:
 	@echo "Running ywflow.yaml tests..."
 	@bash tests/test-ywflow-yaml.sh
 	@echo ""
+	@echo "Running setup/lint config tests..."
+	@bash tests/test-setup-lint-config.sh
+	@echo ""
 	@echo "Running hooks refuse-commit tests..."
 	@bash tests/test-hooks-refuse-commit.sh
+	@echo ""
+	@echo "Running lint frontmatter tests..."
+	@bash tests/test-lint-frontmatter.sh
 
 ## clean - nothing to clean for a plugin
 clean:
@@ -80,6 +86,8 @@ install:
 setup:
 	@command -v jq    >/dev/null 2>&1 || sudo apt-get install -y jq
 	@command -v rsync >/dev/null 2>&1 || sudo apt-get install -y rsync
+	@command -v claude >/dev/null 2>&1 || curl -fsSL https://code.claude.com/install.sh | sh
+	@command -v gh    >/dev/null 2>&1 || sudo apt-get install -y gh
 	@echo ""
 	@echo "Install the skill-creator plugin in Claude Code (required for development):"
 	@echo "  /plugin marketplace add claude-plugins-official/skill-creator"

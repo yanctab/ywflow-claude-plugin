@@ -38,8 +38,8 @@ check_criterion 'plugin.json license is "MIT"' \
 check_criterion 'plugin.json author.name is "yanctab"' \
     "[ \"\$(jq -r '.author.name' '$PLUGIN_JSON')\" = 'yanctab' ]"
 
-check_criterion 'plugin.json dependencies is a JSON object' \
-    "jq -e '.dependencies | type == \"object\"' '$PLUGIN_JSON' > /dev/null"
+check_criterion 'plugin.json dependencies is a JSON array' \
+    "jq -e '.dependencies | type == \"array\"' '$PLUGIN_JSON' > /dev/null"
 
 check_criterion 'plugin.json engines.claudeCode is present (not null)' \
     "[ \"\$(jq -r '.engines.claudeCode // \"null\"' '$PLUGIN_JSON')\" != 'null' ]"

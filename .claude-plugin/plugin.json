@@ -15,7 +15,7 @@
     "ci-cd",
     "scaffold"
   ],
-  "dependencies": {},
+  "dependencies": [],
   "engines": {
     "claudeCode": "2.1.353"
   }
