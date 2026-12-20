@@ -44,6 +44,39 @@ for cmd in "${refusal_cases[@]}"; do
         "echo '$json' | bash '$HOOK_ABS' 2>&1 1>/dev/null | grep -qiE 'pull request|pr create'"
 done
 
+# Criterion 3: allow cases — exit 0 with no stdout
+
+# git push to a feature branch
+json_feature='{"tool_input":{"command":"git push origin feature/x"}}'
+check_criterion 'allow: git push origin feature/x exits 0' \
+    "echo '$json_feature' | bash '$HOOK_ABS'; [ \$? -eq 0 ]"
+check_criterion 'allow: git push origin feature/x has no stdout' \
+    "[ -z \"\$(echo '$json_feature' | bash '$HOOK_ABS' 2>/dev/null)\" ]"
+
+# HEAD:refs/heads/feat (non-main ref)
+json_feat='{"tool_input":{"command":"git push origin HEAD:refs/heads/feat"}}'
+check_criterion 'allow: git push origin HEAD:refs/heads/feat exits 0' \
+    "echo '$json_feat' | bash '$HOOK_ABS'; [ \$? -eq 0 ]"
+check_criterion 'allow: git push origin HEAD:refs/heads/feat has no stdout' \
+    "[ -z \"\$(echo '$json_feat' | bash '$HOOK_ABS' 2>/dev/null)\" ]"
+
+# non-push command
+json_status='{"tool_input":{"command":"git status"}}'
+check_criterion 'allow: git status exits 0' \
+    "echo '$json_status' | bash '$HOOK_ABS'; [ \$? -eq 0 ]"
+check_criterion 'allow: git status has no stdout' \
+    "[ -z \"\$(echo '$json_status' | bash '$HOOK_ABS' 2>/dev/null)\" ]"
+
+# empty tool_input.command
+json_empty='{"tool_input":{"command":""}}'
+check_criterion 'allow: empty command exits 0' \
+    "echo '$json_empty' | bash '$HOOK_ABS'; [ \$? -eq 0 ]"
+
+# missing tool_input.command
+json_missing='{"tool_input":{}}'
+check_criterion 'allow: missing command field exits 0' \
+    "echo '$json_missing' | bash '$HOOK_ABS'; [ \$? -eq 0 ]"
+
 echo ""
 if [ $ERRORS -eq 0 ]; then
     echo "All hooks-refuse-push tests passed."
