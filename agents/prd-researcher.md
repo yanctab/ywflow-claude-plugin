@@ -31,8 +31,6 @@ Runs in two passes, distinguished by what the invoker provides:
 
 ### 1. Explore
 
-- Read `.claude/CLAUDE.md` for project context (it imports the root
-  `CLAUDE.md` via `@../CLAUDE.md`).
 - If `.claude/plans/` exists, list it and read any plan files — they
   describe intended work the feature should align with.
 - Launch up to 2 Explore agents in parallel:
