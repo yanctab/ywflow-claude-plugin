@@ -69,6 +69,9 @@ test:
 	@echo ""
 	@echo "Running hooks refuse-push tests..."
 	@bash tests/test-hooks-refuse-push.sh
+	@echo ""
+	@echo "Running eval suite tests..."
+	@bash tests/test-evals.sh
 
 ## clean - nothing to clean for a plugin
 clean:
