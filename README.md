@@ -268,6 +268,7 @@ issue when you are ready.
 | `/update-project` | Audit an existing project against the current plugin workflow and apply missing pieces |
 | `/init-rust-cli` | Type skill invoked by `/init-project` — can also be called directly |
 | `/init-claude-plugin` | Type skill for Claude Code plugins — manifests, structure, CI, skill-creator wired in |
+| `/review-pr <pr>` | Review a GitHub pull request — returns `approved`, `needs-fix`, or `halt` with findings |
 
 ---
 

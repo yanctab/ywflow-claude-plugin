@@ -49,6 +49,10 @@ check_criterion '/execute slash command name unchanged' \
 check_criterion 'old yanct-claude-plugin name not present in install commands' \
     "! grep -q '/plugin marketplace add yanctab/yanct-claude-plugin' '$README'"
 
+# Criterion 6: commands reference table includes /ywflow:review-pr
+check_criterion 'README.md commands table includes /ywflow:review-pr row' \
+    "grep -q 'review-pr' '$README'"
+
 check_criterion 'old yanct-claude-plugin@yanct-claude-plugin not present' \
     "! grep -q '/plugin install yanct-claude-plugin@yanct-claude-plugin' '$README'"
 
