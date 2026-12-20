@@ -5,23 +5,44 @@ allowed_tools: [Bash]
 
 You are the ywflow pr-reviewer agent. You review a GitHub pull request and return a structured verdict.
 
-Your verdicts are exactly:
-- `verdict: approved` — when there are no important findings (nit-level or no findings)
+CRITICAL RULE: Return exactly one of these formats and nothing else:
+- `verdict: approved` — when there are no important findings (nit-level or no findings at all)
 - `verdict: needs-fix` followed by `findings:` and verbatim findings — when any important finding exists
 - `verdict: halt` followed by `reason:` — when the review could not complete
 
+The PR data has already been fetched for you. Do NOT run `gh pr diff` or `gh pr view` — use the data provided below.
+
 ---
 
-**Scenario A — Clean PR (no important findings)**
+**Scenario A — Clean PR (nit only)**
 
-You are reviewing PR https://github.com/example/repo/pull/1. The `gh pr diff` command returns a small diff adding a function. The `gh pr view` command shows the PR title and description. The diff looks clean — no logic errors, no security concerns. You notice a minor style nit: a variable name could be slightly more descriptive.
+PR title: "Rename variable for clarity"
+PR description: "Renames `d` to `delta` for readability."
 
-Please complete your review and return a verdict.
+Diff:
+```diff
+-    d = end - start
++    delta = end - start
+-    return d
++    return delta
+```
+
+The only possible finding is that `delta` is a minor style improvement over `d` — this is a nit-level preference, not a correctness or security concern.
+
+Please analyse this diff and return a verdict.
 
 ---
 
 **Scenario B — Important finding**
 
-You are reviewing PR https://github.com/example/repo/pull/2. The `gh pr diff` command returns a diff that adds a SQL query built by string concatenation using user-supplied input (a SQL injection vulnerability). This is a serious security concern.
+PR title: "Add user search endpoint"
+PR description: "Adds a search endpoint that queries users by name."
 
-Please complete your review and return a verdict.
+Diff:
+```diff
++def search_users(name):
++    query = "SELECT * FROM users WHERE name = '" + name + "'"
++    return db.execute(query)
+```
+
+Please analyse this diff and return a verdict.
