@@ -132,15 +132,20 @@ Anything else worth recording.
 
 </prd-template>
 
-Write the PRD markdown to `/tmp/prd-<slug>.md`, where `<slug>` is the
-feature title lowercased with non-alphanumerics replaced by `-`.
+Assign a unique temp file path using `mktemp`:
+
+```
+PRD_FILE=$(mktemp /tmp/prd-XXXXXX.md)
+```
+
+Write the PRD markdown to `$PRD_FILE`.
 
 Then file the issue:
 
 ```
 gh issue create \
   --title "PRD: <feature title>" \
-  --body-file /tmp/prd-<slug>.md \
+  --body-file $PRD_FILE \
   --assignee @me
 ```
 

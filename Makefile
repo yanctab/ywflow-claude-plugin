@@ -37,6 +37,9 @@ test:
 	@echo "Running finalize-agent tests..."
 	@bash tests/test-finalize-agents.sh
 	@echo ""
+	@echo "Running prd-researcher tempfile tests..."
+	@bash tests/test-prd-researcher-tempfile.sh
+	@echo ""
 	@echo "Running init-project tests..."
 	@bash tests/test-init-project.sh
 	@echo ""
