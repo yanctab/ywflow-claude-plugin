@@ -39,6 +39,17 @@ check_criterion 'halt condition: idempotency' \
 check_criterion 'halt condition: cost-ceiling' \
     "grep -qi 'cost.ceiling\|cost ceiling' '$FILE'"
 
+# ── Criterion 5: halt summary shape documented ───────────────────────────────
+
+check_criterion 'halt summary: slice title mentioned' \
+    "grep -qi 'slice.*title\|title.*slice\|halted.*slice\|slice.*halted' '$FILE'"
+
+check_criterion 'halt summary: halting condition mentioned' \
+    "grep -qi 'halting condition\|halt.*condition\|condition.*halt' '$FILE'"
+
+check_criterion 'halt summary: completed-slice list mentioned' \
+    "grep -qi 'completed.slice\|slices.*completed\|completed.*before.*halt\|list.*complet' '$FILE'"
+
 # ── Criterion 4: per-slice and per-loop cost accumulation documented ─────────
 
 check_criterion 'cost accumulation across issue-runner invocations described' \

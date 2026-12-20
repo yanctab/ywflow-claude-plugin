@@ -49,6 +49,24 @@ After each `pr-reviewer` invocation within the review-retry sub-loop, extract th
 
 Compare the resulting normalised set of summaries against the normalised set from the immediately preceding review. If the two sets are identical, trigger an **idempotency halt** — the reviews have converged on the same findings and further fix iterations will not make progress. Do not dispatch another `issue-runner` fix invocation.
 
+## Halt summary
+
+On any halt (from any of the five halt conditions), emit a halt summary before stopping. The halt summary must contain:
+
+- **Halted slice title** — the title of the slice that was being processed when the halt was triggered.
+- **Halting condition** — the name of the halt condition that fired (one of: red-tests-twice, make-lint-unrecoverable, review-cap-hit, idempotency, cost-ceiling).
+- **Completed-slice list** — the list of slices that were fully completed (merged) before the halt, in dispatch order.
+
+No rollback is performed: slices already merged remain merged.
+
+Example halt summary:
+
+```
+Halt: idempotency halt while processing slice #42 "Add user authentication"
+Halting condition: idempotency — two consecutive reviews returned identical findings
+Completed slices: #38 "DB schema", #39 "Models", #40 "API endpoints", #41 "Tests"
+```
+
 ## Step 1 — Fetch filed slice issues
 
 Run:
