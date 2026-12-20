@@ -164,11 +164,20 @@ Or "None — can start immediately" if there are no blockers.
 
 </issue-template>
 
-Use `gh issue create --title "<slice title>" --body-file
-/tmp/slice-<N>.md --assignee @me` for each slice, where `<N>` is the
-slice's number in the approved breakdown. Populate `## Files` from the
-enriched breakdown's Files field using the multi-line context+change
-format. Do NOT close or modify the parent PRD issue.
+For each slice, write the body to a unique temp file and file the issue:
+
+```
+SLICE_BODY=$(mktemp -t slice-<N>.XXXXXX.md)
+# write the slice body content to $SLICE_BODY
+gh issue create --title "<slice title>" --body-file "$SLICE_BODY" --assignee @me
+```
+
+where `<N>` is the slice's number in the approved breakdown. Using
+`mktemp` with the `slice-<N>` template fragment ensures concurrent
+`issue-slicer` invocations do not collide on a shared temp file.
+Populate `## Files` from the enriched breakdown's Files field using the
+multi-line context+change format. Do NOT close or modify the parent PRD
+issue.
 
 Return the filed issue URLs as a list, one per line, in the same
 order the slices were presented.
