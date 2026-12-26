@@ -123,6 +123,9 @@ test:
 	@echo ""
 	@echo "Running execute dispatch tests..."
 	@bash tests/test-execute-dispatch.sh
+	@echo ""
+	@echo "Running workflow tests..."
+	@bash tests/test-workflows.sh
 
 ## clean - nothing to clean for a plugin
 clean:
