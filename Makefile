@@ -1,6 +1,6 @@
 # Makefile
 
-.PHONY: build lint test clean install setup release release-tag package docs help
+.PHONY: build lint test eval clean install setup release release-tag package docs help
 
 PLUGIN_NAME     := $(shell jq -r '.name'    .claude-plugin/plugin.json)
 VERSION         := $(shell jq -r '.version' .claude-plugin/plugin.json)
@@ -103,6 +103,9 @@ test:
 	@echo "Running eval suite tests..."
 	@bash tests/test-evals.sh
 	@echo ""
+	@echo "Running live eval target tests..."
+	@bash tests/test-live-evals.sh
+	@echo ""
 	@echo "Running commit skill tests..."
 	@bash tests/test-commit-skill-no-claude-md-import.sh
 	@echo ""
@@ -129,6 +132,10 @@ test:
 	@echo ""
 	@echo "Running release tests..."
 	@bash tests/test-release.sh
+
+## eval - run the live evals, which call Claude and cost money
+eval:
+	@scripts/eval.sh
 
 ## clean - nothing to clean for a plugin
 clean:

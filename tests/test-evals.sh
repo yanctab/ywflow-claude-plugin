@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Test runner for claude plugin eval suite
-# Verifies eval case structure, then invokes claude plugin eval
+# The structure of the eval cases. The live evals themselves run with
+# `make eval`, since they call Claude and cost money.
 
 ERRORS=0
 
@@ -49,21 +49,3 @@ if [ $ERRORS -gt 0 ]; then
 fi
 
 echo "Structural checks passed."
-echo ""
-
-# Criterion 5: claude CLI must be installed (skip evals gracefully if absent)
-if ! command -v claude >/dev/null 2>&1; then
-    echo "SKIP: claude CLI not installed; skipping live eval run (run make setup to enable)"
-    exit 0
-fi
-
-# Run the eval suite and forward its exit status
-claude plugin eval tests/evals/ --trust-plugin --no-publish --allow-tools Bash Write Edit
-EVAL_EXIT=$?
-
-echo ""
-if [ $EVAL_EXIT -eq 0 ]; then
-    echo "All eval tests passed."
-fi
-
-exit $EVAL_EXIT
