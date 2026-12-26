@@ -11,7 +11,8 @@ Always use Makefile targets:
 - `make test`    — run tests
 - `make clean`   — remove build artifacts
 - `make install` — install the project locally
-- `make release` — tag and trigger release pipeline
+- `make release` — open a pull request with the new version
+- `make release-tag VERSION=X.Y.Z` — after its merge: tag it, which triggers the release pipeline
 - `make package` — build distribution packages without releasing
 - `make docs`    — generate documentation
 

@@ -368,6 +368,27 @@ incomplete at this stage. Finalise them as their own PRD → issue →
 
 ---
 
+## Releasing this plugin
+
+A release takes two steps, since `main` changes only through a pull request.
+
+1. `make release` asks for the bump (major, minor or patch), bumps the
+   version of `origin/main` in a temporary worktree, runs `make lint` and
+   `make test` there, pushes the branch `chore/release-vX.Y.Z` and opens
+   its pull request. On a machine with `claude` installed, `make test` also
+   runs the live evals, which cost tokens and must pass.
+2. After the squash merge, `make release-tag VERSION=X.Y.Z` sets the tag
+   `vX.Y.Z` on the commit of `main` that brought in that version. It refuses
+   when `origin/main` does not have the version, or when the tag exists. The
+   tag starts the release workflow, which creates the GitHub release. Then
+   update the entry in the marketplace, as the command says.
+
+Treat a tag `v*` as final: a faulty release is followed by the next version.
+The next release is the version after 2.0.5. Do not tag 2.0.5: its commit
+has the old release workflow, whose actions are not pinned.
+
+---
+
 ## Extending the plugin
 
 ### Adding a new project type

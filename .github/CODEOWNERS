@@ -1,0 +1,7 @@
+# Changes here need the maintainer: the workflows and this list (.github/), the
+# hooks that run on developers' machines, the Makefile, which holds the setup,
+# and the scripts it calls.
+/.github/ @manszigher
+/hooks/ @manszigher
+/Makefile @manszigher
+/scripts/ @manszigher
