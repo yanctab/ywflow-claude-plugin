@@ -375,8 +375,9 @@ A release takes two steps, since `main` changes only through a pull request.
 1. `make release` asks for the bump (major, minor or patch), bumps the
    version of `origin/main` in a temporary worktree, runs `make lint` and
    `make test` there, pushes the branch `chore/release-vX.Y.Z` and opens
-   its pull request. On a machine with `claude` installed, `make test` also
-   runs the live evals, which cost tokens and must pass.
+   its pull request. Neither runs the live evals. If the release changes
+   an agent or a skill, run `make eval` first: it calls Claude, which costs
+   money, and a low score is something to look into, not a stop.
 2. After the squash merge, `make release-tag VERSION=X.Y.Z` sets the tag
    `vX.Y.Z` on the commit of `main` that brought in that version. It refuses
    when `origin/main` does not have the version, or when the tag exists. The

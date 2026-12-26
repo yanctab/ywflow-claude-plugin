@@ -9,6 +9,7 @@ Always use Makefile targets:
 - `make build`   — compile / build the project
 - `make lint`    — lint and format check
 - `make test`    — run tests
+- `make eval`    — run the live evals; they call Claude and cost money, so only when asked to
 - `make clean`   — remove build artifacts
 - `make install` — install the project locally
 - `make release` — open a pull request with the new version
