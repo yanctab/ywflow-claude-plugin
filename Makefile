@@ -1,6 +1,6 @@
 # Makefile
 
-.PHONY: build lint test clean install setup release package docs help
+.PHONY: build lint test clean install setup release release-tag package docs help
 
 PLUGIN_NAME     := $(shell jq -r '.name'    .claude-plugin/plugin.json)
 VERSION         := $(shell jq -r '.version' .claude-plugin/plugin.json)
@@ -162,6 +162,11 @@ setup:
 ## release - open a pull request with the new version (interactive)
 release:
 	@scripts/release.sh
+
+## release-tag - after its merge: tag main, which starts the release (VERSION=X.Y.Z)
+# VERSION counts only from the command line: the one above is the checkout's
+release-tag:
+	@scripts/release-tag.sh "$(if $(filter command line,$(origin VERSION)),$(VERSION))"
 
 ## package - no packaging step for Claude plugins
 package:

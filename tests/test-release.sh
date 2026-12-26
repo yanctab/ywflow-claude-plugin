@@ -86,6 +86,52 @@ check_criterion "it sets no tag" "[ -z \"\$(origin tag)\" ]"
 check_criterion "it leaves the checkout as it was, with no worktree of its own" \
     "[ -z \"\$(git status --porcelain)\" ] && [ \"\$(git rev-parse HEAD)\" = $main_before ] && [ \"\$(git worktree list | wc -l)\" -eq 1 ]"
 
+# step 2: the tag on the merged commit
+tag_commit() {
+    origin rev-parse -q --verify "refs/tags/$1^{commit}"
+}
+
+refused() {
+    ! make release-tag ${1:+"VERSION=$1"} > "$tmp/out" 2>&1 && grep -q "$2" "$tmp/out" || { cat "$tmp/out"; false; }
+}
+
+check_criterion "a version that is not merged is refused" \
+    "refused 2.1.0 'origin/main has version 2.0.5, not 2.1.0' && [ -z \"\$(origin tag)\" ]"
+
+# the version of the checkout is no stand-in for the one to release
+check_criterion "make release-tag without a version is refused" \
+    "refused '' 'Usage: make release-tag VERSION=X.Y.Z' && [ -z \"\$(origin tag)\" ]"
+
+# the squash merge, and another one after it, made inside the origin
+merge() {
+    local commit
+    commit="$(origin commit-tree "$1" -p main -m "$2")"
+    origin update-ref refs/heads/main "$commit"
+}
+merge 'chore/release-v2.1.0^{tree}' "chore(release): bump version to v2.1.0 (#1)"
+released="$(origin rev-parse main)"
+merge 'main^{tree}' "a later change (#2)"
+
+check_criterion "another version than the merged one is refused" \
+    "refused 2.2.0 'origin/main has version 2.1.0, not 2.2.0' && [ -z \"\$(origin tag)\" ]"
+
+# the checkout still has the old version
+make release-tag VERSION=2.1.0 > "$tmp/out" 2>&1
+status=$?
+check_criterion "make release-tag ends well" "[ $status -eq 0 ] || { cat '$tmp/out'; false; }"
+check_criterion "it tags the commit that brought the version to main" \
+    "[ \"\$(tag_commit v2.1.0)\" = $released ]"
+check_criterion "a tag that exists is refused" "refused 2.1.0 'the tag v2.1.0 exists'"
+
+git tag -d v2.1.0 > /dev/null 2>&1
+check_criterion "a tag that exists only in the origin is refused" \
+    "refused 2.1.0 'the tag v2.1.0 exists' && [ \"\$(tag_commit v2.1.0)\" = $released ]"
+
+origin tag -d v2.1.0 > /dev/null 2>&1
+git tag v2.1.0
+check_criterion "a tag that exists only in the checkout is refused" \
+    "refused 2.1.0 'the tag v2.1.0 exists' && [ -z \"\$(origin tag)\" ]"
+
 echo ""
 if [ $ERRORS -eq 0 ]; then
     echo "All release tests passed."
