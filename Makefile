@@ -126,6 +126,9 @@ test:
 	@echo ""
 	@echo "Running workflow tests..."
 	@bash tests/test-workflows.sh
+	@echo ""
+	@echo "Running release tests..."
+	@bash tests/test-release.sh
 
 ## clean - nothing to clean for a plugin
 clean:
@@ -156,44 +159,9 @@ setup:
 	@echo "  /plugin marketplace add claude-plugins-official/skill-creator"
 	@echo "  /plugin install skill-creator@skill-creator"
 
-## release - interactive version bump, commit, tag, and push
+## release - open a pull request with the new version (interactive)
 release:
-	@set -e; \
-	PLUGIN_JSON=".claude-plugin/plugin.json"; \
-	CURRENT=$$(jq -r '.version' "$$PLUGIN_JSON"); \
-	MAJOR=$$(echo "$$CURRENT" | cut -d. -f1); \
-	MINOR=$$(echo "$$CURRENT" | cut -d. -f2); \
-	PATCH=$$(echo "$$CURRENT" | cut -d. -f3); \
-	printf "Current version: $$CURRENT\n"; \
-	printf "Bump (major/minor/patch)? [patch]: "; \
-	read BUMP; \
-	BUMP=$${BUMP:-patch}; \
-	case "$$BUMP" in \
-	  major) MAJOR=$$((MAJOR + 1)); MINOR=0; PATCH=0 ;; \
-	  minor) MINOR=$$((MINOR + 1)); PATCH=0 ;; \
-	  patch) PATCH=$$((PATCH + 1)) ;; \
-	  *) echo "Unknown bump type: $$BUMP (use major, minor, or patch)"; exit 1 ;; \
-	esac; \
-	NEW="$$MAJOR.$$MINOR.$$PATCH"; \
-	echo "Bumping $$CURRENT -> $$NEW"; \
-	jq --arg v "$$NEW" '.version = $$v' "$$PLUGIN_JSON" > "$$PLUGIN_JSON.tmp" && mv "$$PLUGIN_JSON.tmp" "$$PLUGIN_JSON"; \
-	$(MAKE) lint; \
-	$(MAKE) test; \
-	git add "$$PLUGIN_JSON"; \
-	git commit -m "chore(release): bump version to v$$NEW"; \
-	git tag -a "v$$NEW" -m "Release v$$NEW"; \
-	git push origin HEAD; \
-	git push origin "v$$NEW"; \
-	echo ""; \
-	echo "✓ Released v$$NEW"; \
-	echo ""; \
-	echo "Next step: Update yanctab-marketplace"; \
-	echo "  1. Edit .claude-plugin/marketplace.json in yanctab-marketplace repo"; \
-	echo "  2. Update ywflow entry:"; \
-	echo "     - Change ref to: \"v$$NEW\""; \
-	echo "     - Change version to: \"$$NEW\""; \
-	echo "  3. Commit and push"; \
-	echo ""
+	@scripts/release.sh
 
 ## package - no packaging step for Claude plugins
 package:
